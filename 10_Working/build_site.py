@@ -29,6 +29,7 @@ MULTIPAGE_FILES = (
     "site.js",
 )
 PUBLIC_FILES = (
+    "third-pilot.html",
     "index.html",
     "it.html",
     "fr.html",
