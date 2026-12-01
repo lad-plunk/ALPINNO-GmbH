@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A proposed ALPINNO simulator study exploring when a spoken advisory could help a two-pilot crew.">
-  <title>A synthetic third pilot | ALPINNO</title>
+  <meta name="description" content="ALPINNO and Steve Courtie explore AI and product innovation for aviation, starting with a proposed simulator study for two-pilot crews.">
+  <title>AI and product innovation for aviation | ALPINNO</title>
   <link rel="stylesheet" href="style.css">
   <style>
     body { background: var(--warm); }
@@ -14,37 +14,65 @@
     .masthead { padding-block: 1.25rem; border-bottom: 1px solid #354657; }
     .hero-copy { padding-block: clamp(3rem, 7vw, 6rem); }
     .hero-copy p { margin: 0; max-width: 39rem; color: #cfdeea; font-size: clamp(1.2rem, 2.3vw, 1.65rem); line-height: 1.45; }
-    main { padding-block: clamp(2.5rem, 6vw, 5rem); }
-    .study { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 7vw, 6rem); }
-    .study h2 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
-    .study p { font-size: 1.08rem; }
-    .invitation { border-top: 3px solid var(--blue-600); padding-top: 1.25rem; }
-    .boundary { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--muted); }
+    main { padding-block: clamp(2.5rem, 6vw, 5rem); display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+    main h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); }
+    main p { max-width: 70ch; }
+    .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .profile, .study { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); }
+    .profile { background: var(--paper); }
+    .profile h3 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+    .profile p:last-child, .study p:last-child { margin-bottom: 0; }
+    .role { color: var(--muted); font-weight: 650; }
+    .study { background: var(--mist); }
+    .boundary { border-left: 3px solid var(--blue-600); padding-left: 1rem; }
+    .invitation { border-top: 1px solid var(--line); padding-top: clamp(1.75rem, 4vw, 3rem); }
+    main a:not(.button) { color: var(--blue-600); text-underline-offset: 0.16em; }
     a:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 4px; }
-    @media (max-width: 46rem) { .study { grid-template-columns: 1fr; } }
+    @media (max-width: 42rem) { .people { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="wrap masthead">
       <span class="brand"><span class="brand-name">ALPINNO</span><span class="brand-suffix">GmbH</span></span>
     </div>
     <div class="wrap hero-copy">
-      <h1>A synthetic third pilot</h1>
-      <p>A simulator-first concept for two-pilot crews and their instructors.</p>
+      <h1>AI and product innovation for aviation</h1>
+      <p>ALPINNO’s aviation innovation practice works with Steve Courtie to turn airline and training needs into concepts that operators and instructors can evaluate.</p>
     </div>
   </header>
-  <main class="wrap study">
-    <section>
-      <h2>When should a third pilot speak?</h2>
-      <p>ALPINNO is exploring when a brief spoken advisory could help a two-pilot crew and when silence is better.</p>
-      <p>In the proposed study, crews would fly the same simulator exercise with and without a cue. Instructors would review what the crew knew at the decision point, whether the cue helped or distracted them, and what it added to the debrief.</p>
-      <p class="boundary">In the simulator, the cue would be advisory. The pilot in command would retain decision authority.</p>
+  <main class="wrap" id="main-content" tabindex="-1">
+    <section aria-labelledby="team-title">
+      <h2 id="team-title">Who’s behind the work</h2>
+      <div class="people">
+        <article class="profile">
+          <h3>Pier Paolo Monticone</h3>
+          <p class="role">ALPINNO GmbH</p>
+          <p>Pier Paolo leads ALPINNO and brings structured innovation, applied AI and product development experience in regulated fields such as medical devices. <a href="about.html">About ALPINNO</a></p>
+        </article>
+        <article class="profile">
+          <h3>Steve Courtie</h3>
+          <p class="role">Aviation collaboration partner</p>
+          <p>Steve brings knowledge of airline business and operational workflows, along with prior IT experience. He helps identify problems worth solving, turn airline needs into requirements and define how operators and instructors would evaluate a concept.</p>
+        </article>
+      </div>
     </section>
-    <section class="invitation">
-      <h2>Shape the first study</h2>
-      <p>We’re looking for a flight-training organisation, simulator operator or airline training team to choose one scenario with us, define what success would look like and scope a feasibility study.</p>
-      <a class="button button-primary" href="mailto:info@alpinno-solutions.ch">Discuss a simulator study</a>
+    <section aria-labelledby="approach-title">
+      <h2 id="approach-title">What we can explore together</h2>
+      <p>We combine airline workflow knowledge with technical design, feasibility testing and product development. Areas we can explore with partners include training and debriefing, operational decision support, and evaluating AI-enabled tools in a regulated setting.</p>
+      <p>For example, we could start with a crew decision that instructors find difficult to debrief, turn it into a simulator exercise and agree on what evidence to collect before designing a tool. <a href="services.html">Explore ALPINNO’s services</a></p>
+    </section>
+    <section class="study" aria-labelledby="study-title">
+      <h2 id="study-title">The Synthetic Third Pilot</h2>
+      <p>Our first proposed collaboration is a simulator study. When might a brief spoken cue help a two-pilot crew, and when would silence be better?</p>
+      <p>Crews would fly the same simulator exercise with and without a cue. Instructors would review what crews knew at the decision point, whether the cue helped or distracted them, and what it added to the debrief.</p>
+      <p class="boundary">The concept is at the feasibility stage. In the proposed study, the cue would be advisory and the pilot in command would retain decision authority.</p>
+    </section>
+    <section class="invitation" aria-labelledby="contact-title">
+      <h2 id="contact-title">Bring us an aviation challenge</h2>
+      <p>We invite flight-training organisations, simulator operators and airline teams to bring a workflow they want to improve or help shape the Third Pilot study.</p>
+      <a class="button button-primary" href="contact.html">Discuss an aviation collaboration</a>
     </section>
   </main>
 </body>
