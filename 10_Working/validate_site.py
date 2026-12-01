@@ -20,6 +20,7 @@ TEXT_EXTENSIONS = {".html", ".css", ".txt", ".xml", ".js", ".json"}
 PLACEHOLDER_MARKER = "REPLACE_WITH_"
 EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
 PUBLIC_CONTACT_EMAIL = "info@alpinno-solutions.ch"
+PAGE_CONTACT_EMAILS = {"third-pilot.html": {"steve.courtie@alpinno-solutions.ch"}}
 SITE_LANGUAGES = ("en", "it", "fr", "de", "ja", "zh")
 HTML_LANGUAGES = {"en": "en-GB", "it": "it", "fr": "fr", "de": "de", "ja": "ja", "zh": "zh-Hans"}
 
@@ -220,10 +221,11 @@ def validate(production: bool) -> tuple[list[str], list[str]]:
         display = path.relative_to(PROJECT_ROOT)
         if "\u2014" in text:
             errors.append(f"{display}: contains an em dash")
-        mailto_addresses = re.findall(r'''mailto:([^\s"'<>]+)''', text)
-        if any(address != PUBLIC_CONTACT_EMAIL for address in mailto_addresses):
+        allowed_addresses = {PUBLIC_CONTACT_EMAIL} | PAGE_CONTACT_EMAILS.get(display.as_posix(), set())
+        mailto_addresses = set(re.findall(r'''mailto:([^\s"'<>]+)''', text))
+        if mailto_addresses - allowed_addresses:
             errors.append(f"{display}: contains an unapproved public mailto link")
-        if set(EMAIL_PATTERN.findall(text)) - {PUBLIC_CONTACT_EMAIL}:
+        if set(EMAIL_PATTERN.findall(text)) - allowed_addresses:
             errors.append(f"{display}: contains an unapproved public email address")
         if PLACEHOLDER_MARKER in text:
             message = f"{display}: contains an unconfigured integration placeholder"
