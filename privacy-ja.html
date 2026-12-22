@@ -2,6 +2,7 @@
 
 <html lang="ja">
 <head>
+<meta content="G-D6LRPZDVQY" name="alpinno:ga4-measurement-id">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <meta content="ALPINNO GmbH のウェブサイトをご利用いただく訪問者向けのプライバシー情報。" name="description">
@@ -18,8 +19,8 @@
 <link href="images/favicon.ico" rel="icon" sizes="any">
 <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 <link href="images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
-<link href="style.css?v=20261103-sharewise-privacy" rel="stylesheet">
-<link href="site-layout.css?v=20261022-multilingual" rel="stylesheet"><script defer src="site.js?v=20261022-multilingual"></script>
+<link href="style.css?v=20261222" rel="stylesheet">
+<link href="site-layout.css?v=20261022-multilingual" rel="stylesheet"><script defer src="site.js?v=20261222"></script>
 
 <link href="https://alpinno-solutions.ch/privacy.html" hreflang="en-GB" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy-it.html" hreflang="it" rel="alternate">
@@ -28,8 +29,9 @@
 <link href="https://alpinno-solutions.ch/privacy-ja.html" hreflang="ja" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy-zh.html" hreflang="zh-Hans" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy.html" hreflang="x-default" rel="alternate">
+<script defer src="analytics.js?v=20261222"></script>
 </head>
-<body class="privacy-page multipage-site" data-locale-suffix="-ja">
+<body data-site-page="privacy" class="privacy-page multipage-site" data-locale-suffix="-ja">
 <a class="skip-link" href="#main">本文へ移動</a>
 <nav aria-label="メインナビゲーション" class="nav-shell site-navigation"><a aria-label="ALPINNOのホーム" class="brand" href="ja.html"><span class="brand-name">ALPINNO</span><span class="brand-suffix">GmbH</span></a><details class="nav-menu" open><summary>メニュー</summary><ul class="nav-links"><li><a href="ja.html">ホーム</a></li><li><a href="services-ja.html">サービス</a></li><li><a href="aidea-ja.html">AIdea™</a></li><li><a href="review-innovation-excellence-a7c29e-ja.html">Innovation Excellence</a></li><li><a href="tools-ja.html">プロジェクトとツール</a></li><li><a href="about-ja.html">会社概要</a></li><li><a href="contact-ja.html">お問い合わせ</a></li></ul></details><details class="language-menu"><summary aria-label="言語を選択"><span aria-hidden="true">🇯🇵</span><span>JA</span></summary><ul><li><a href="privacy.html" lang="en-GB"><span aria-hidden="true">🇬🇧</span> English</a></li><li><a href="privacy-it.html" lang="it"><span aria-hidden="true">🇮🇹</span> Italiano</a></li><li><a href="privacy-fr.html" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</a></li><li><a href="privacy-de.html" lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</a></li><li><a aria-current="page" href="privacy-ja.html" lang="ja"><span aria-hidden="true">🇯🇵</span> 日本語</a></li><li><a href="privacy-zh.html" lang="zh-Hans"><span aria-hidden="true">🇨🇳</span> 简体中文</a></li></ul></details></nav>
 <main id="main">
@@ -37,7 +39,7 @@
 <header>
 <p class="section-kicker">データ保護</p>
 <h1>プライバシー通知</h1>
-<p class="privacy-updated">最終更新日: 2026年11月3日</p>
+<p class="privacy-updated">最終更新日: 2026年12月22日</p>
 </header>
 <section>
 <h2>ShareWiseアプリ</h2>
@@ -55,6 +57,7 @@
 <section>
 <h2>集計ウェブ解析</h2>
 <p>訪問者の許可を得た上で、ALPINNO は Google Analytics 4 を使用して、訪問回数、閲覧ページやセクション、参照元、概算地域、デバイスタイプ、セッション統計、エンゲージメントなどのウェブサイト利用状況を把握します。分析の許可が与えられるまで Google Analytics は読み込まれません。広告ストレージ、Google Signals、広告パーソナライズはウェブサイト設定で無効化されています。取得した情報は、ウェブサイトの改善と ALPINNO のサービスに対する一般的な関心を理解するために使用されます。</p>
+<p>同意をいただいた場合、サービスやプロジェクトへの関心、言語の切り替え、連絡先・LinkedIn へのリンクのクリック、フォームの操作も集計します。Analytics に送信するのはイベント名や承認済みのキャンペーンコードなどで、フォームの入力内容、参照元の完全なアドレス、その他の URL パラメータは除外します。アナリティクス設定で同意を撤回すると、以後の計測を停止し、当サイトの Analytics Cookie を削除します。</p>
 </section>
 <section>
 <h2>お問い合わせ</h2>
@@ -87,8 +90,20 @@
 <div class="footer-shell footer-shell-simple">
 <p><strong>ALPINNO GmbH</strong><br>実務的な進歩のためのコンサルティングとテクノロジー。</p>
 <p><a href="ja.html">ウェブサイト</a></p>
+<p><button class="footer-link-button" id="analytics-settings" type="button">分析設定</button></p>
 <p>© 2026 ALPINNO GmbH. 無断転載を禁じます。</p>
 </div>
 </footer>
+<aside aria-labelledby="analytics-consent-title" class="consent-banner" hidden id="analytics-consent">
+<button aria-label="閉じてアクセス解析を許可しない" class="consent-close" id="analytics-close" title="アクセス解析を許可しない" type="button">×</button>
+<div>
+<strong id="analytics-consent-title">オプションのウェブサイト分析</strong>
+<p>ご許可いただければ、Google Analytics が訪問数、閲覧ページ、概算地域、エンゲージメントを把握します。広告やパーソナライズは行いません。 <a href="privacy-ja.html">プライバシー通知</a>.</p>
+</div>
+<div class="consent-actions">
+<button class="button button-primary" id="analytics-accept" type="button">分析を許可</button>
+<button class="button button-secondary" id="analytics-decline" type="button">許可しない</button>
+</div>
+</aside>
 </body>
 </html>

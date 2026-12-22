@@ -27,8 +27,10 @@ MULTIPAGE_FILES = (
     "contact.html",
     "site-layout.css",
     "site.js",
+    "analytics.js",
 )
 PUBLIC_FILES = (
+    "analytics-frame.html",
     "third-pilot.html",
     "index.html",
     "it.html",

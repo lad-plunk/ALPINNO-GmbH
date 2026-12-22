@@ -2,6 +2,7 @@
 
 <html lang="zh-Hans">
 <head>
+<meta content="G-D6LRPZDVQY" name="alpinno:ga4-measurement-id">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <meta content="ALPINNO GmbH 网站访客的隐私信息。" name="description">
@@ -18,8 +19,8 @@
 <link href="images/favicon.ico" rel="icon" sizes="any">
 <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
 <link href="images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
-<link href="style.css?v=20261103-sharewise-privacy" rel="stylesheet">
-<link href="site-layout.css?v=20261022-multilingual" rel="stylesheet"><script defer src="site.js?v=20261022-multilingual"></script>
+<link href="style.css?v=20261222" rel="stylesheet">
+<link href="site-layout.css?v=20261022-multilingual" rel="stylesheet"><script defer src="site.js?v=20261222"></script>
 
 <link href="https://alpinno-solutions.ch/privacy.html" hreflang="en-GB" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy-it.html" hreflang="it" rel="alternate">
@@ -28,8 +29,9 @@
 <link href="https://alpinno-solutions.ch/privacy-ja.html" hreflang="ja" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy-zh.html" hreflang="zh-Hans" rel="alternate">
 <link href="https://alpinno-solutions.ch/privacy.html" hreflang="x-default" rel="alternate">
+<script defer src="analytics.js?v=20261222"></script>
 </head>
-<body class="privacy-page multipage-site" data-locale-suffix="-zh">
+<body data-site-page="privacy" class="privacy-page multipage-site" data-locale-suffix="-zh">
 <a class="skip-link" href="#main">跳转到正文</a>
 <nav aria-label="主导航" class="nav-shell site-navigation"><a aria-label="ALPINNO 首页" class="brand" href="zh.html"><span class="brand-name">ALPINNO</span><span class="brand-suffix">GmbH</span></a><details class="nav-menu" open><summary>菜单</summary><ul class="nav-links"><li><a href="zh.html">首页</a></li><li><a href="services-zh.html">服务</a></li><li><a href="aidea-zh.html">AIdea™</a></li><li><a href="review-innovation-excellence-a7c29e-zh.html">Innovation Excellence</a></li><li><a href="tools-zh.html">项目与工具</a></li><li><a href="about-zh.html">关于我们</a></li><li><a href="contact-zh.html">联系我们</a></li></ul></details><details class="language-menu"><summary aria-label="选择语言"><span aria-hidden="true">🇨🇳</span><span>ZH</span></summary><ul><li><a href="privacy.html" lang="en-GB"><span aria-hidden="true">🇬🇧</span> English</a></li><li><a href="privacy-it.html" lang="it"><span aria-hidden="true">🇮🇹</span> Italiano</a></li><li><a href="privacy-fr.html" lang="fr"><span aria-hidden="true">🇫🇷</span> Français</a></li><li><a href="privacy-de.html" lang="de"><span aria-hidden="true">🇩🇪</span> Deutsch</a></li><li><a href="privacy-ja.html" lang="ja"><span aria-hidden="true">🇯🇵</span> 日本語</a></li><li><a aria-current="page" href="privacy-zh.html" lang="zh-Hans"><span aria-hidden="true">🇨🇳</span> 简体中文</a></li></ul></details></nav>
 <main id="main">
@@ -37,7 +39,7 @@
 <header>
 <p class="section-kicker">数据保护</p>
 <h1>隐私声明</h1>
-<p class="privacy-updated">最近更新：2026年11月3日</p>
+<p class="privacy-updated">最近更新：2026年12月22日</p>
 </header>
 <section>
 <h2>ShareWise 应用</h2>
@@ -55,6 +57,7 @@
 <section>
 <h2>汇总网站分析</h2>
 <p>在获得访客许可后，ALPINNO 使用 Google Analytics 4 了解网站使用情况，包括访问次数、浏览的页面或章节、来源渠道、近似地区、设备类型、会话统计和互动情况。只有在获得分析许可后才会加载 Google Analytics。网站配置已禁用广告存储、Google Signals 和广告个性化。收集的信息用于改进网站并了解对 ALPINNO 服务的一般兴趣。</p>
+<p>经您同意，我们还会统计您对服务和项目的兴趣、语言切换、联系方式和 LinkedIn 链接的点击以及表单交互。我们向 Analytics 发送事件标签和经批准的推广代码，不发送表单内容、完整的来源网址或其他网址参数。您可以在分析设置中撤回同意。撤回后，网站会停止统计并删除本站的 Analytics Cookie。</p>
 </section>
 <section>
 <h2>联系查询</h2>
@@ -87,8 +90,20 @@
 <div class="footer-shell footer-shell-simple">
 <p><strong>ALPINNO GmbH</strong><br>为实用进步提供咨询和技术。</p>
 <p><a href="zh.html">网站</a></p>
+<p><button class="footer-link-button" id="analytics-settings" type="button">分析设置</button></p>
 <p>© 2026 ALPINNO GmbH。保留所有权利。</p>
 </div>
 </footer>
+<aside aria-labelledby="analytics-consent-title" class="consent-banner" hidden id="analytics-consent">
+<button aria-label="关闭且不允许分析" class="consent-close" id="analytics-close" title="不允许分析" type="button">×</button>
+<div>
+<strong id="analytics-consent-title">可选的网站分析功能</strong>
+<p>经您同意，Google Analytics 将帮助我们了解访问次数、浏览页面、近似地区和互动情况。不会启用广告或个性化。请参阅 <a href="privacy-zh.html">隐私声明</a>.</p>
+</div>
+<div class="consent-actions">
+<button class="button button-primary" id="analytics-accept" type="button">允许分析</button>
+<button class="button button-secondary" id="analytics-decline" type="button">不允许</button>
+</div>
+</aside>
 </body>
 </html>

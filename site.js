@@ -1,7 +1,7 @@
-/* Shared ALPINNO navigation, existing consent and form behaviour. */
+/* Shared ALPINNO navigation and forms. Analytics is optional and independent. */
 (() => {
 "use strict";
-const mobileNavigation = window.matchMedia("(max-width: 1120px)");
+    const mobileNavigation = window.matchMedia("(max-width: 1120px)");
     const navigationMenu = document.querySelector(".nav-menu");
 
     const syncNavigation = () => {
@@ -21,7 +21,11 @@ const mobileNavigation = window.matchMedia("(max-width: 1120px)");
     });
     document.querySelectorAll(".language-menu a").forEach((link) => {
       const target = new URL(link.href, window.location.href);
-      target.search = window.location.search;
+      // Preserve the selected service, without copying private query strings.
+      const topic = new URLSearchParams(location.search).get("topic");
+      if (topic && Array.from(document.querySelectorAll('#contact-form option')).some(o => o.value === topic)) {
+        target.searchParams.set("topic", topic);
+      }
       target.hash = window.location.hash;
       link.href = target.href;
     });
@@ -46,92 +50,6 @@ const mobileNavigation = window.matchMedia("(max-width: 1120px)");
       reducedMotion.addListener(handleMotionPreference);
     }
 
-    const analyticsMeasurementId = document.querySelector('meta[name="alpinno:ga4-measurement-id"]')?.content.trim();
-    const analyticsConsent = document.querySelector("#analytics-consent");
-    const analyticsAccept = document.querySelector("#analytics-accept");
-    const analyticsDecline = document.querySelector("#analytics-decline");
-    const analyticsClose = document.querySelector("#analytics-close");
-    const analyticsSettings = document.querySelector("#analytics-settings");
-    const analyticsPreferenceKey = "alpinno-analytics-consent";
-    let analyticsConsentGranted = false;
-    let analyticsLoaded = false;
-
-    const analyticsIsConfigured = /^G-[A-Z0-9]+$/.test(analyticsMeasurementId || "");
-    const loadGoogleAnalytics = () => {
-      if (!analyticsIsConfigured || analyticsLoaded) return;
-      analyticsLoaded = true;
-      analyticsConsentGranted = true;
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () {
-        window.dataLayer.push(arguments);
-      };
-      window.gtag("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      });
-      window.gtag("consent", "update", {
-        analytics_storage: "granted",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      });
-      window.gtag("js", new Date());
-      window.gtag("config", analyticsMeasurementId, {
-        anonymize_ip: true,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false
-      });
-      const analyticsScript = document.createElement("script");
-      analyticsScript.async = true;
-      analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsMeasurementId)}`;
-      document.head.append(analyticsScript);
-    };
-
-    const setAnalyticsPreference = (allowed) => {
-      localStorage.setItem(analyticsPreferenceKey, allowed ? "granted" : "denied");
-      analyticsConsent.hidden = true;
-      analyticsConsentGranted = allowed;
-      if (allowed) {
-        if (analyticsLoaded && window.gtag) {
-          window.gtag("consent", "update", {
-            analytics_storage: "granted",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied"
-          });
-        } else {
-          loadGoogleAnalytics();
-        }
-      } else if (window.gtag) {
-        window.gtag("consent", "update", {
-          analytics_storage: "denied",
-          ad_storage: "denied",
-          ad_user_data: "denied",
-          ad_personalization: "denied"
-        });
-      }
-    };
-
-    if (analyticsIsConfigured) {
-      const storedAnalyticsPreference = localStorage.getItem(analyticsPreferenceKey);
-      if (storedAnalyticsPreference === "granted") {
-        loadGoogleAnalytics();
-      } else if (storedAnalyticsPreference !== "denied") {
-        analyticsConsent.hidden = false;
-      }
-      analyticsAccept.addEventListener("click", () => setAnalyticsPreference(true));
-      analyticsDecline.addEventListener("click", () => setAnalyticsPreference(false));
-      analyticsClose.addEventListener("click", () => setAnalyticsPreference(false));
-      analyticsSettings.addEventListener("click", () => {
-        analyticsConsent.hidden = false;
-        analyticsAccept.focus();
-      });
-    } else {
-      if (analyticsSettings) analyticsSettings.hidden = true;
-    }
-
     document.querySelectorAll(".contact-topic-link").forEach((link) => {
       link.addEventListener("click", () => {
         const topic = link.dataset.contactTopic;
@@ -140,43 +58,6 @@ const mobileNavigation = window.matchMedia("(max-width: 1120px)");
         if (option) option.selected = true;
       });
     });
-
-    const formMessages = {
-      en: ["Sending your enquiry…", "Opening secure subscription confirmation…"],
-      it: ["Invio della richiesta…", "Apertura della conferma sicura dell’iscrizione…"],
-      fr: ["Envoi de votre demande…", "Ouverture de la confirmation sécurisée d’inscription…"],
-      de: ["Ihre Anfrage wird gesendet…", "Sichere Anmeldebestätigung wird geöffnet…"],
-      ja: ["お問い合わせを送信しています…", "安全な登録確認ページを開いています…"],
-      zh: ["正在发送您的咨询…", "正在打开安全订阅确认页面…"]
-    };
-    const language = document.documentElement.lang.split("-")[0];
-    const messages = formMessages[language] || formMessages.en;
-    document.querySelectorAll("form[data-form-kind]").forEach((form) => {
-      const status = form.querySelector(".form-status");
-      const submitButton = form.querySelector('button[type="submit"]');
-
-      form.addEventListener("submit", () => {
-        submitButton.disabled = true;
-        status.textContent = messages[form.dataset.formKind === "contact" ? 0 : 1];
-        if (analyticsConsentGranted && window.gtag) {
-          window.gtag("event", form.dataset.formKind === "contact" ? "contact_form_submit" : "newsletter_signup");
-        }
-      });
-    });
-
-    if ("IntersectionObserver" in window) {
-      const observedSections = new Set();
-      const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting || observedSections.has(entry.target.id)) return;
-          observedSections.add(entry.target.id);
-          if (analyticsConsentGranted && window.gtag) {
-            window.gtag("event", "section_view", { section_name: entry.target.id });
-          }
-        });
-      }, { threshold: 0.55 });
-      document.querySelectorAll("main > section[id]").forEach((section) => sectionObserver.observe(section));
-    }
 
     // Keep previously shared homepage fragment links useful after the page split.
     if (document.body.dataset.sitePage === "home") {
@@ -189,9 +70,10 @@ const mobileNavigation = window.matchMedia("(max-width: 1120px)");
       const followLegacyLink = () => {
         let id;
         try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
-        const page = legacyPages[id];
+        const page = Object.hasOwn(legacyPages, id) && legacyPages[id];
         if (page) {
           const target = page.replace(".html", (document.body.dataset.localeSuffix || "") + ".html");
+          document.body.dataset.redirecting = "true";
           window.location.replace(target + window.location.search + window.location.hash);
         }
       };
@@ -204,6 +86,54 @@ const mobileNavigation = window.matchMedia("(max-width: 1120px)");
       const option = Array.from(topicSelect.options).find(item => item.value === requestedTopic || item.textContent === requestedTopic);
       if (option) option.selected = true;
     }
+    const formMessages = {
+      en: ["Sending your enquiry…", "Thank you. Your enquiry was submitted.", "We could not confirm submission. Please try again or email us.", "Complete your registration in the new tab."],
+      it: ["Invio della richiesta…", "Grazie. La richiesta è stata inviata.", "Invio non confermato. Riprova o scrivici via email.", "Completa l’iscrizione nella nuova scheda."],
+      fr: ["Envoi de votre demande…", "Merci. Votre demande a été envoyée.", "Envoi non confirmé. Veuillez réessayer ou nous écrire par e-mail.", "Terminez votre inscription dans le nouvel onglet."],
+      de: ["Ihre Anfrage wird gesendet…", "Vielen Dank. Ihre Anfrage wurde gesendet.", "Der Versand konnte nicht bestätigt werden. Bitte versuchen Sie es erneut oder schreiben Sie uns eine E-Mail.", "Schließen Sie die Anmeldung im neuen Tab ab."],
+      ja: ["お問い合わせを送信しています…", "お問い合わせを送信しました。ありがとうございます。", "送信を確認できませんでした。もう一度お試しいただくか、メールでご連絡ください。", "新しいタブで登録を完了してください。"],
+      zh: ["正在发送您的咨询…", "谢谢，您的咨询已提交。", "无法确认是否提交成功。请重试或发邮件联系我们。", "请在新标签页中完成注册。"]
+    };
+    const messages = formMessages[document.documentElement.lang.split("-")[0]] || formMessages.en;
+    document.querySelectorAll("form[data-form-kind]").forEach(form => {
+      const status = form.querySelector(".form-status");
+      const button = form.querySelector('button[type="submit"]');
+      if (form.dataset.formKind === "newsletter") {
+        // Brevo opens its own confirmation tab. We cannot observe its result here.
+        form.addEventListener("submit", () => { status.textContent = messages[3]; });
+        form.addEventListener("input", () => { status.textContent = ""; });
+        return;
+      }
+      if (!window.fetch || !window.FormData || form.dataset.formKind !== "contact") return;
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        button.disabled = true;
+        status.textContent = messages[0];
+        const abort = new AbortController();
+        const timeout = setTimeout(() => abort.abort(), 30000);
+        try {
+          const data = new FormData(form);
+          const response = await fetch(form.action, {
+            method: "POST", body: data, headers: { Accept: "application/json" },
+            referrerPolicy: "strict-origin", signal: abort.signal
+          });
+          const result = await response.json();
+          if (!response.ok || response.redirected || result.ok !== true || result.errors?.length || data.get("_gotcha")) {
+            throw new Error("Unconfirmed submission");
+          }
+          status.textContent = messages[1];
+          form.reset();
+          form.dispatchEvent(new Event("enquiry-accepted"));
+        } catch {
+          status.textContent = messages[2];
+        } finally {
+          clearTimeout(timeout);
+          button.disabled = false;
+        }
+      });
+    });
+
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape") return;
       document.querySelectorAll('.site-navigation details[open]').forEach(menu => {

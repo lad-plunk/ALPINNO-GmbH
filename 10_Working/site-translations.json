@@ -4397,6 +4397,20 @@
       "de": ",",
       "ja": "、",
       "zh": "、"
+    },
+    "Last updated: 22 December 2026": {
+      "it": "Ultimo aggiornamento: 22 dicembre 2026",
+      "fr": "Dernière mise à jour : 22 décembre 2026",
+      "de": "Zuletzt aktualisiert: 22. Dezember 2026",
+      "ja": "最終更新日: 2026年12月22日",
+      "zh": "最近更新：2026年12月22日"
+    },
+    "With permission, we also count interest in services and projects, language changes, contact and LinkedIn clicks, and form interactions. Analytics receives event labels and approved campaign codes. We exclude form contents, full referral addresses and other URL parameters. You can withdraw permission in Analytics settings. This stops further measurement and removes the website’s Analytics cookies.": {
+      "it": "Con il consenso, misuriamo anche l’interesse per servizi e progetti, i cambi di lingua, i clic sui contatti e su LinkedIn e le interazioni con i moduli. Analytics riceve etichette degli eventi e codici di campagna approvati. Escludiamo i contenuti dei moduli, gli indirizzi di provenienza completi e gli altri parametri URL. Puoi revocare il consenso nelle impostazioni di Analytics. La misurazione si interrompe e i cookie di Analytics del sito vengono rimossi.",
+      "fr": "Avec votre accord, nous mesurons aussi l’intérêt pour nos services et projets, les changements de langue, les clics sur les liens de contact et LinkedIn et les interactions avec les formulaires. Analytics reçoit des libellés d’événements et des codes de campagne approuvés. Nous excluons le contenu des formulaires, les adresses de provenance complètes et les autres paramètres d’URL. Vous pouvez retirer votre accord dans les paramètres Analytics. La mesure cesse et les cookies Analytics du site sont supprimés.",
+      "de": "Mit Ihrer Einwilligung erfassen wir auch das Interesse an Leistungen und Projekten, Sprachwechsel, Klicks auf Kontakt- und LinkedIn-Links und Interaktionen mit Formularen. Analytics erhält Ereignisbezeichnungen und freigegebene Kampagnencodes. Formularinhalte, vollständige Verweisadressen und sonstige URL-Parameter sind ausgeschlossen. Sie können Ihre Einwilligung in den Analytics-Einstellungen widerrufen. Dadurch endet die Messung und die Analytics-Cookies der Website werden gelöscht.",
+      "ja": "同意をいただいた場合、サービスやプロジェクトへの関心、言語の切り替え、連絡先・LinkedIn へのリンクのクリック、フォームの操作も集計します。Analytics に送信するのはイベント名や承認済みのキャンペーンコードなどで、フォームの入力内容、参照元の完全なアドレス、その他の URL パラメータは除外します。アナリティクス設定で同意を撤回すると、以後の計測を停止し、当サイトの Analytics Cookie を削除します。",
+      "zh": "经您同意，我们还会统计您对服务和项目的兴趣、语言切换、联系方式和 LinkedIn 链接的点击以及表单交互。我们向 Analytics 发送事件标签和经批准的推广代码，不发送表单内容、完整的来源网址或其他网址参数。您可以在分析设置中撤回同意。撤回后，网站会停止统计并删除本站的 Analytics Cookie。"
     }
   }
 }

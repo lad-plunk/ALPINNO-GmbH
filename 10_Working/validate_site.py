@@ -55,6 +55,8 @@ class SiteHTMLParser(HTMLParser):
         self.alternates: list[tuple[str, str]] = []
         self.language_links: list[dict[str, str]] = []
         self.robots: list[str] = []
+        self.measurement_ids: list[str] = []
+        self.site_page = ""
         self._in_primary_navigation = False
         self._json_ld_parts: list[str] | None = None
 
@@ -64,6 +66,10 @@ class SiteHTMLParser(HTMLParser):
             self.language = values.get("lang", "")
         if tag == "meta" and values.get("name") == "robots":
             self.robots.append(values.get("content", ""))
+        if tag == "meta" and values.get("name") == "alpinno:ga4-measurement-id":
+            self.measurement_ids.append(values.get("content", ""))
+        if tag == "body":
+            self.site_page = values.get("data-site-page", "")
         if tag == "h1":
             self.h1_count += 1
         if tag == "nav" and "site-navigation" in values.get("class", "").split():
@@ -118,7 +124,11 @@ def local_target(source: Path, value: str) -> tuple[Path, str] | None:
     if parsed.scheme or parsed.netloc:
         return None
     target_path = unquote(parsed.path)
-    if not target_path:
+    if target_path.startswith("/"):
+        target = (PROJECT_ROOT / target_path.lstrip("/")).resolve()
+        if target_path.endswith("/"):
+            target = target / "index.html"
+    elif not target_path:
         target = source
     elif target_path.endswith("/"):
         target = (source.parent / target_path / "index.html").resolve()
@@ -182,6 +192,20 @@ def validate(production: bool) -> tuple[list[str], list[str]]:
 
     for path, parser in parsed_pages.items():
         display = path.relative_to(PROJECT_ROOT)
+        scripts = [urlsplit(v).path for k, v in parser.references if k == "src"]
+        if any("googletagmanager.com" in v or "google-analytics.com" in v for _, v in parser.references):
+            errors.append(f"{display}: do not connect directly to Google Analytics before consent")
+        controls = {"analytics-settings", "analytics-consent", "analytics-close", "analytics-accept", "analytics-decline"}
+        exempt = display.name == "analytics-frame.html" or display.parts[0] == "sharewise"
+        count = sum(src.split("/")[-1] == "analytics.js" for src in scripts)
+        if exempt:
+            if count or parser.measurement_ids or controls.intersection(parser.ids):
+                errors.append(f"{display}: unexpected analytics on an excluded page")
+        elif (parser.measurement_ids != ["G-D6LRPZDVQY"] or count != 1
+              or not controls.issubset(parser.ids) or not parser.site_page):
+            errors.append(f"{display}: check GA4 stream, script, page category and consent controls")
+        if display.name == "analytics-frame.html" and (scripts or "noindex,nofollow" not in parser.robots):
+            errors.append("Analytics frame must be empty and excluded from indexing")
         duplicate_ids = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
         if duplicate_ids:
             errors.append(f"{display}: duplicate IDs: {', '.join(duplicate_ids)}")
@@ -259,6 +283,8 @@ def validate(production: bool) -> tuple[list[str], list[str]]:
         "index.html",
         "privacy.html",
         "404.html",
+        "analytics.js",
+        "analytics-frame.html",
         "robots.txt",
         "sitemap.xml",
         "llms.txt",

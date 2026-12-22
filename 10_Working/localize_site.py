@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup, Comment, Doctype, NavigableString
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "10_Working/site-translations.json"
 BASELINE = "7ccf3b5514fc741380aed037156a8235057831d9"
-ASSET_VERSION = "20261022-multilingual"
+ASSET_VERSION = "20261222"
 LANGUAGES = ("en", "it", "fr", "de", "ja", "zh")
 HTML_LANG = {"en": "en-GB", "it": "it", "fr": "fr", "de": "de", "ja": "ja", "zh": "zh-Hans"}
 LANGUAGE_NAMES = {"en": "English", "it": "Italiano", "fr": "Français", "de": "Deutsch", "ja": "日本語", "zh": "简体中文"}
@@ -172,7 +172,10 @@ def local_link(value: str, source: str, language: str) -> str:
 
 def local_json(value, source, language, catalogue, key=""):
     if isinstance(value, dict):
-        return {k: local_json(v, source, language, catalogue, k) for k, v in value.items()}
+        result = {k: local_json(v, source, language, catalogue, k) for k, v in value.items()}
+        if value.get("@id") == "https://alpinno-solutions.ch/#organisation" and "url" in value:
+            result["url"] = "https://alpinno-solutions.ch/"
+        return result
     if isinstance(value, list):
         return [local_json(v, source, language, catalogue, key) for v in value]
     if isinstance(value, str):
@@ -218,7 +221,7 @@ def render(source: str, source_html: str, language: str, catalogue: dict):
         for attribute in ("href", "src"):
             if node.get(attribute):
                 parsed = urlsplit(node[attribute])
-                if posixpath.basename(parsed.path) in {"site-layout.css", "site.js", "innovation-excellence.css", "innovation-excellence.js"}:
+                if posixpath.basename(parsed.path) in {"style.css", "site.js", "analytics.js"}:
                     node[attribute] = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "v=" + ASSET_VERSION, parsed.fragment))
     soup.find("link", rel="canonical")["href"] = canonical(source, language)
     og_url = soup.find("meta", property="og:url")
@@ -258,13 +261,19 @@ def update_sitemap():
     xhtml = "http://www.w3.org/1999/xhtml"
     ET.register_namespace("", namespace); ET.register_namespace("xhtml", xhtml)
     root = ET.Element("{" + namespace + "}urlset")
-    for source in PAGES:
-        if source.startswith("sharewise/"):
-            continue  # ShareWise retains its existing noindex instruction.
+    # ShareWise notices are maintained separately. Preserve their indexing and
+    # the last substantive update dates when regenerating other translations.
+    previous = ET.parse(ROOT / "sitemap.xml").getroot()
+    dates = {entry.findtext("{*}loc"): entry.findtext("{*}lastmod") for entry in previous}
+    for source in (*PAGES, "sharewise/privacy.html"):
+        if source == "sharewise/index.html":
+            continue
         for language in LANGUAGES:
             entry = ET.SubElement(root, "{" + namespace + "}url")
             ET.SubElement(entry, "{" + namespace + "}loc").text = canonical(source, language)
-            ET.SubElement(entry, "{" + namespace + "}lastmod").text = "2026-10-22"
+            lastmod = dates.get(canonical(source, language))
+            if lastmod:
+                ET.SubElement(entry, "{" + namespace + "}lastmod").text = lastmod
             for code in (*LANGUAGES, "x-default"):
                 ET.SubElement(entry, "{" + xhtml + "}link", rel="alternate", hreflang=HTML_LANG[code] if code != "x-default" else code, href=canonical(source, "en" if code == "x-default" else code))
     ET.indent(root, space="  ")

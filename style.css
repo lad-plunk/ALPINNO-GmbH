@@ -1238,6 +1238,8 @@ footer {
   align-items: center;
   gap: 1.25rem;
   width: min(760px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
   padding: 1.35rem 3.1rem 1.35rem 1.35rem;
   border: 1px solid rgba(14, 40, 67, 0.16);
   border-radius: 14px;
@@ -1291,13 +1293,32 @@ footer {
 }
 
 .consent-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.65rem;
 }
 
 .consent-actions .button {
-  white-space: nowrap;
+  min-height: 44px;
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+  background: var(--navy-900);
+  color: white;
+  border: 1px solid var(--navy-900);
+}
+
+.consent-actions .button:hover {
+  background: var(--blue-600);
+}
+
+.consent-actions .button:focus-visible,
+.footer-link-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.consent-actions .button:focus-visible {
+  outline-color: var(--blue-600);
 }
 
 .privacy-back-link {
