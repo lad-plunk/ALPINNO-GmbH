@@ -38,6 +38,7 @@ AIdea™ is used in ALPINNO-led projects and may also be deployed through secure
 - [Ways to work with ALPINNO](https://alpinno-solutions.ch/services.html#engagements)
 - [How ALPINNO works](https://alpinno-solutions.ch/services.html#how-we-work)
 - [Other projects and tools from ALPINNO](https://alpinno-solutions.ch/tools.html)
+- [ShareWise](https://alpinno-solutions.ch/sharewise/)
 - [11 / 1000: art, method and authorship in the age of AI](https://artemontico.it/it/11-1000.html): Gigi Montico’s artistic selection from 1,000 AI-generated images, with method, orchestration, traceability and analysis by Pier Paolo Monticone.
 - [About ALPINNO](https://alpinno-solutions.ch/about.html)
 - [Founder](https://alpinno-solutions.ch/about.html#founder)

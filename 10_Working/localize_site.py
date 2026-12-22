@@ -266,8 +266,6 @@ def update_sitemap():
     previous = ET.parse(ROOT / "sitemap.xml").getroot()
     dates = {entry.findtext("{*}loc"): entry.findtext("{*}lastmod") for entry in previous}
     for source in (*PAGES, "sharewise/privacy.html"):
-        if source == "sharewise/index.html":
-            continue
         for language in LANGUAGES:
             entry = ET.SubElement(root, "{" + namespace + "}url")
             ET.SubElement(entry, "{" + namespace + "}loc").text = canonical(source, language)
